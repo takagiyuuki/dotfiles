@@ -54,6 +54,7 @@
       yamllint
       taplo
       yaml-language-server
+      ansible-language-server
       kdlfmt
       # Go
       go

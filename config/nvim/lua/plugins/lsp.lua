@@ -19,6 +19,7 @@ return {
         'html',
         'emmet_language_server',
         'marksman',
+        'ansiblels',
       }
 
       for _, server in ipairs(servers) do
@@ -32,6 +33,11 @@ return {
           scss = { lint = { unknownAtRules = 'ignore' } },
           less = { lint = { unknownAtRules = 'ignore' } },
         },
+      })
+
+      -- Attach yamlls to Ansible buffers too, so SchemaStore completion/validation stays.
+      vim.lsp.config('yamlls', {
+        filetypes = { 'yaml', 'yaml.docker-compose', 'yaml.gitlab', 'yaml.helm-values', 'yaml.ansible' },
       })
 
       -- Disable astro LSP formatting (it requires prettier + prettier-plugin-astro,
