@@ -4,6 +4,7 @@ vim.g.maplocalleader = '\\'
 
 -- lazy.nvim setting
 require('config.lazy')
+require('config.filetype')
 
 -- Vim settings
 vim.opt.mouse = ''
