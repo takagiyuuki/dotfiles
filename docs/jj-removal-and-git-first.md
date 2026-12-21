@@ -17,19 +17,23 @@ colocated では `.git` が本体で `.jj` はオーバーレイなので、`.jj
 
 1. 事前確認: 作業ツリーがクリーンで main が最新であること。
    jj にしか無いコミットが無いかを git 側で確認する。
+
    ```sh
    git status -sb
    git log --oneline --graph --all -10
    ```
+
    jj の作業コピー用コミット(メッセージ空のコミットが main の上に乗る)は
    どのブランチにも属さないので、削除後に参照が外れて gc される。中身が空なら実害なし。
 
 2. jj オーバーレイを削除:
+
    ```sh
    rm -rf .jj
    ```
 
 3. jj が入れた gitignore エントリの掃除(今回は無し):
+
    ```sh
    grep -n "\.jj" .gitignore .git/info/exclude 2>/dev/null
    # 見つかった .jj 行があれば削除
@@ -52,6 +56,7 @@ colocated では `.git` が本体で `.jj` はオーバーレイなので、`.jj
 ## 将来 jj に戻すとき
 
 1. 対象 repo で colocated 化:
+
    ```sh
    jj git init --colocate
    ```
