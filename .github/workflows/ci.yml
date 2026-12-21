@@ -38,6 +38,6 @@ jobs:
         uses: cachix/cachix-action@v15
         with:
           name: yuki-dotfiles
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - name: Build Home Manager
         run: nix build .#homeConfigurations.yuki.activationPackage
