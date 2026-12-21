@@ -50,7 +50,6 @@
       astro-language-server
       emmet-language-server
       # YAML/TOML/KDL
-      yamlfmt
       yamllint
       taplo
       yaml-language-server
@@ -86,7 +85,6 @@
       # direnv
       nix-direnv
       # Markdown
-      prettier
       markdownlint-cli
       marksman
       defuddle # html-to-markdown for Obsidian clipping
